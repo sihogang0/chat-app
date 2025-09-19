@@ -1,0 +1,48 @@
+plugins {
+    id("com.android.application")
+    kotlin("android") version "1.9.10" // Kotlin 버전 명시
+    kotlin("kapt") // 필요시 유지
+}
+
+android {
+    namespace = "com.alphacircle.chatappp"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.alphacircle.chatappp"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    composeOptions {
+        //BOM 사용 시 컴파일러 확장 버전은 명시 안 해도 됨 (자동으로 관리됨)
+        kotlinCompilerExtensionVersion = "1.5.3" // 필요시 명시 가능
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
+
+dependencies {
+    val composeBom = platform("androidx.compose:compose-bom:2024.05.00")
+    implementation(composeBom)
+
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-text") // KeyboardOptions 포함
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.runtime:runtime")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.google.android.material:material:1.4.0")
+
+    debugImplementation("androidx.compose.ui:ui-tooling")
+}
